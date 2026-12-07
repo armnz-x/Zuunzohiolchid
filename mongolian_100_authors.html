@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монголын Утга Зохиолын Алтан Сан | Шилдэг 100 Зохиолч</title>
+    <style>
+        :root {
+            --primary: #1a2639;
+            --secondary: #3e4a61;
+            --accent: #c89d54;
+            --accent-hover: #b0853c;
+            --bg-light: #f8f6f2;
+            --card-bg: #ffffff;
+            --text-dark: #1e2022;
+            --text-muted: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a2639 0%, #2a3b57 100%);
+            color: white;
+            padding: 80px 20px 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(200, 157, 84, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.05rem;
+            color: #d1d8e0;
+        }
+
+        .controls-container {
+            max-width: 1100px;
+            margin: -40px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .controls-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .search-wrapper input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(200, 157, 84, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 1px solid #e0e0e0;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .stats-bar {
+            max-width: 1200px;
+            margin: 0 auto 25px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .author-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .author-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+        }
+
+        .author-number {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        .author-title h3 {
+            font-size: 1.35rem;
+            line-height: 1.25;
+            margin-bottom: 4px;
+            padding-right: 30px;
+        }
+
+        .author-years {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--secondary);
+            background: #eef1f5;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            align-self: flex-start;
+        }
+
+        .bio-snippet {
+            font-size: 0.92rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .works-preview {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .works-preview strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .works-list-mini {
+            list-style: none;
+            font-size: 0.88rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .works-list-mini li {
+            margin-bottom: 4px;
+        }
+
+        .works-list-mini li::before {
+            content: "📖 ";
+            font-size: 0.8rem;
+        }
+
+        .btn-details {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-details:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 680px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalFadeIn 0.3s ease;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 1.9rem;
+            margin-bottom: 6px;
+            padding-right: 40px;
+        }
+
+        .modal-subtitle {
+            color: var(--accent);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .modal-role {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-hover);
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+        }
+
+        .modal-section p {
+            color: #334155;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .modal-works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .work-item {
+            background: var(--bg-light);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-left: 3px solid var(--accent);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        footer {
+            background: var(--primary);
+            color: #a0aec0;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent);
+        }
+
+        @media (max-width: 600px) {
+            .controls-box { padding: 15px; }
+            .modal-header, .modal-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">Монголын Утга Зохиолын Архив</div>
+        <h1>Монголын Алдарт 100 Зохиолч</h1>
+        <p>Орчин үеийн болон уламжлалт Монголын уран зохиолын ноён оргилууд, тэдний амьдралын түүх, хойч үедээ өвлүүлэн үлдээсэн шилдэг бүтээлүүдийн нэгдсэн сан.</p>
+    </header>
+
+    <div class="controls-container">
+        <div class="controls-box">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Зохиолчийн нэр эсвэл зохиолын нэрээр хайх...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Бүгд</button>
+                <button class="filter-btn" data-filter="Үргэлжилсэн үг">Үргэлжилсэн үг</button>
+                <button class="filter-btn" data-filter="Яруу найраг">Яруу найраг</button>
+                <button class="filter-btn" data-filter="Түүхэн">Түүхэн зохиол</button>
+                <button class="filter-btn" data-filter="Жүжиг">Жүжиг, Кино</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <span id="resultCount">Нийт 100 зохиолч харуулж байна</span>
+        <span>Эрэмбэ: Утга зохиолд оруулсан хувь нэмрээр</span>
+    </div>
+
+    <main class="container">
+        <div class="authors-grid" id="authorsGrid"></div>
+    </main>
+
+    <div class="modal-overlay" id="authorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" id="closeModal" aria-label="Хаах">&times;</button>
+                <h2 id="modalName">Зохиолчийн нэр</h2>
+                <div class="modal-subtitle" id="modalYears">Он жил • Төрөл</div>
+                <div class="modal-role" id="modalTitle">Цол гуншин</div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Намтар ба Уран бүтээлийн замнал</h4>
+                    <p id="modalBio"></p>
+                </div>
+                <div class="modal-section">
+                    <h4>Алдарт бүтээлүүд</h4>
+                    <div class="modal-works-grid" id="modalWorks"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 <span>Монголын Утга Зохиолын Алтан Сан</span>. Бүх эрх хуулиар хамгаалагдсан.
+    </footer>
+
+    <script>
+        const featuredAuthors = [
+            {
+                name: "Дашдоржийн Нацагдорж",
+                years: "1906 - 1937",
+                title: "Орчин үеийн утга зохиолыг үндэслэгч",
+                category: "Яруу найраг",
+                bio: "Монголын орчин үеийн уран зохиолыг үндэслэгч, соён гэгээрүүлэгч, яруу найрагч, зохиолч. Төв аймгийн Баяндэлгэр суманд төрсөн. Герман, ЗХУ-д боловсрол эзэмшсэн бөгөөд өрнө дорнын утга зохиолын уламжлалыг монгол сэтгэлгээтэй хослуулан шинэ үеийн уран зохиолын суурийг тавьсан юм.",
+                works: ["Миний нутаг", "Учиртай гурван толгой", "Ламбугайн нулимс", "Хуучин хүү", "Харанхуй хад", "Од", "Шувуун саарал"]
+            },
+            {
+                name: "Бямбын Ринчен",
+                years: "1905 - 1977",
+                title: "Академич, Төрийн шагналт зохиолч, эрдэмтэн",
+                category: "Түүхэн",
+                bio: "Монголын шинжлэх ухааны анхны академич, хэл бичгийн ухааны доктор, нэрт соён гэгээрүүлэгч. Монгол хэл, түүх, угсаатны зүйн чиглэлээр олон арван бүтээл туурвиж, түүхэн романы төрлийг оргилд хүргэсэн их бичгийн хүн.",
+                works: ["Үүрийн туяа (Гурамсан роман)", "Заан Залуудай", "Их нүүдэл", "Гүнж", "Нууцыг задруулсан захиа", "Шүхэрч Буниа"]
+            },
+            {
+                name: "Чадраабалын Лодойдамба",
+                years: "1917 - 1970",
+                title: "Төрийн хошой шагналт зохиолч",
+                category: "Үргэлжилсэн үг",
+                bio: "Говь-Алтай аймгийн Тайшир суманд төрсөн. Монголын XX зууны үргэлжилсэн үгийн уран зохиолын ноён оргилуудын нэг. Түүний бичсэн 'Тунгалаг Тамир' роман нь Монголын ард түмний сэтгэл зүрхэнд хоногшсон шилдэг бүтээл билээ.",
+                works: ["Тунгалаг Тамир", "Алтайд", "Манай сургуулийнхан", "Солонго", "Шаргачин", "Хугараагүй ноён нуруу"]
+            },
+            {
+                name: "Цэндийн Дамдинсүрэн",
+                years: "1908 - 1986",
+                title: "Ардын уран зохиолч, Төрийн шагналт, Академич",
+                category: "Яруу найраг",
+                bio: "Дорнод аймгийн Матад суманд төрсөн. Орчин цагийн кирилл монгол бичгийн дүрмийг боловсруулж, 'Монголын нууц товчоо'-г орчин цагийн монгол хэлнээ хөрвүүлсэн гарамгай эрдэмтэн, зохиолч.",
+                works: ["Гологдсон хүүхэн", "Буурал ижий минь", "Хэнз хурга", "Багш шавь хоёр", "Монголын нууц товчоо (Хөрвүүлэг)"]
+            },
+            {
+                name: "Бэгзийн Явуухулан",
+                years: "1929 - 1982",
+                title: "Төрийн шагналт, Дорнын их яруу найрагч",
+                category: "Яруу найраг",
+                bio: "Завхан аймгийн Алдархаан суманд төрсөн. Монголын уянгын яруу найргийг дэлхийн түвшинд гаргаж, дорно дахины яруу найргийн нарийн мэдрэмжийг монгол ахуйтай сүлэлдүүлэн урласан суут найрагч.",
+                works: ["Би хаана төрөө вэ", "Туулын урсгал шөнөдөө сайхан", "Тэхийн зогсоол", "Мөнгөн хазаарын чимээ", "Хар ус нуурын шагшуурга"]
+            },
+            {
+                name: "Донровын Намдаг",
+                years: "1911 - 1984",
+                title: "Төрийн шагналт, УГЗ зохиолч, жүжгийн зохиолч",
+                category: "Жүжиг",
+                bio: "Өвөрхангай аймгийн Тарагт суманд төрсөн. Монголын орчин үеийн драмын урлаг, жүжгийн зохиолыг үндэслэгчдийн нэг бөгөөд сэтгэл зүйн гүн гүнзгий зөрчилтэй роман, туужуудаараа алдартай.",
+                works: ["Цаг төрийн үймээн", "Шарай голын гурван хаан", "Ээдрээ", "Хөгшин чоно ульсан нь", "Үр тариа"]
+            },
+            {
+                name: "Сэнгийн Эрдэнэ",
+                years: "1929 - 2000",
+                title: "Ардын уран зохиолч, Төрийн шагналт",
+                category: "Үргэлжилсэн үг",
+                bio: "Хэнтий аймгийн Биндэр суманд төрсөн. Монголын уянгын өгүүллэгийн мастер. Түүний зохиолууд хүний дотоод сэтгэл, байгаль дэлхийн шүтэлцээ, хүн чанарын нандин чанарыг уран яруу дүрсэлдэг.",
+                works: ["Амьдралын тойрог", "Занабазар", "Хойт насны чинь замд", "Малын хөлийн тоос", "Наран тогоруу", "Өвгөн шувуу"]
+            },
+            {
+                name: "Лодонгийн Түдэв",
+                years: "1935 - 2020",
+                title: "Хөдөлмөрийн баатар, Ардын уран зохиолч",
+                category: "Үргэлжилсэн үг",
+                bio: "Говь-Алтай аймгийн Наран суманд төрсөн. Нэрт сэтгүүлч, эрдэмтэн, төр нийгмийн зүтгэлтэн. Түүх, гүн ухаан, хүүхдийн уран зохиолын чиглэлээр олон арван шилдэг бүтээл туурвисан.",
+                works: ["Оройгүй сүм", "Хорвоотой танилцсан түүх", "Уулын үер", "Нүүдэл суудал", "Хувьсгал танаа өчье"]
+            },
+            {
+                name: "Ренчиний Чойном",
+                years: "1936 - 1979",
+                title: "Төрийн шагналт яруу найрагч",
+                category: "Яруу найраг",
+                bio: "Хэнтий аймгийн Дархан суманд төрсөн. Ард түмний дунд шүлэг найраг нь гар дамжин түгсэн, үнэний дуу хоолой болсон авьяаслаг яруу найрагч, зураач, барималч.",
+                works: ["Сүмтэй бударын чулуу", "Хүн", "Залуу нас", "Гал морин цаг", "Улаан дэвтэр", "Бүсгүй хүнд өгөх шүлэг"]
+            },
+            {
+                name: "Дэндэвийн Пүрэвдорж",
+                years: "1933 - 2009",
+                title: "Хөдөлмөрийн баатар, Ардын уран зохиолч",
+                category: "Яруу найраг",
+                bio: "Өвөрхангай аймгийн Бүрд суманд төрсөн. Үндэсний бахархал, тусгаар тогтнолын үзэл санааг яруу найрагтаа хүчтэй тусгасан нэрт найрагч.",
+                works: ["Тусгаар тогтнол", "Чингис", "Хар цас", "Сэгс цагаан богд", "Хөх даалимбан тэрлэг"]
+            },
+            {
+                name: "Жамбын Пүрэв",
+                years: "1921 - 2011",
+                title: "Төрийн шагналт түүхэн зохиолч",
+                category: "Түүхэн",
+                bio: "Өвөрхангай аймгийн Хайрхандулаан суманд төрсөн. Монголын түүхийн ээдрээтэй цаг үе, тусгаар тогтнолын төлөөх тэмцлийг харуулсан олон арван түүхэн романы эзэн.",
+                works: ["Манан будан", "Зүрхний хилэн", "Аянга", "Хөгжмийн эгшиг", "Сэтгэлийн дуудлага"]
+            },
+            {
+                name: "Дамбын Төрбат",
+                years: "1955 онд төрсөн",
+                title: "Төрийн шагналт, Ардын уран зохиолч",
+                category: "Түүхэн",
+                bio: "Баянхонгор аймгийн Галуут суманд төрсөн. Яруу найраг, түүхэн роман, жүжгийн зохиолын төрлөөр эрчимтэй туурвиж буй орчин цагийн нэрт зохиолч.",
+                works: ["Могойн чуулган", "Харц хатан", "Талын хөх чоно", "Их хааны удам"]
+            }
+        ];
+
+        const moreAuthorsRaw = [
+            ["Сономбалжирын Буяннэмэх", "1902 - 1937", "Жүжиг", "Ойрхи цагийн товч түүх, Маргааш, Харанхуй засаг"],
+            ["Цогтын Намжилдорж", "1915 - 1980", "Үргэлжилсэн үг", "Баянбулагийнхан, Талын цуурай"],
+            ["Дармаагийн Батбаяр", "1941 - 2023", "Жүжиг", "Цахилж яваа гөрөөс, Мемонтог бүтээхүй, Марко Поло"],
+            ["Бавуугийн Лхагвасүрэн", "1944 - 2019", "Яруу найраг", "Тамгагүй төр, Боржигины бор тал, Ижийтэйгээ байхад"],
+            ["Пунцагийн Бадарч", "1939 онд төрсөн", "Яруу найраг", "Есөн эрдэнийн орон, Тэмээ, Эх орны дуулал"],
+            ["Тангадын Галсан", "1932 онд төрсөн", "Яруу найраг", "Жирмийн сүлжээ, Өргөстэй цэцэг, Монгол ёс"],
+            ["Шаравын Сүрэнжав", "1938 - 2018", "Яруу найраг", "Ерэн баатрын дууль, Гар барихын ерөөл, Багш"],
+            ["Мишигийн Цэдэндорж", "1932 - 1982", "Яруу найраг", "Морин хуур, Ерөөл, Он жилүүдийн урсгал"],
+            ["Чойжилын Чимид", "1927 - 1980", "Яруу найраг", "Би монгол хүн, Хавар намар, Буурал ээж"],
+            ["Долгорын Нямаа", "1939 - 2017", "Яруу найраг", "Шөнийн талд адуу янцгаана, Говийн дууль"],
+            ["Нямбуугийн Нямдорж", "1934 - 1996", "Яруу найраг", "Онон хатан ижий, Тэнгэрийн хаяа"],
+            ["Пэрэнлэйн Лувсанцэрэн", "1933 - 1972", "Үргэлжилсэн үг", "Усны эргүүлэг буюу Борзооны явдал, Хаврын шувууд"],
+            ["Жамцын Бадраа", "1926 - 1993", "Яруу найраг", "Халуун элгэн нутаг, Уяхан замбуу тивийн наран"],
+            ["Зундуйн Дорж", "1941 - 2021", "Яруу найраг", "Эргэж бодох бодол, Монгол хэл"],
+            ["Дашзэвэгийн Сэнгээ", "1916 - 1959", "Үргэлжилсэн үг", "Аюуш, Өвгөн партизаны яриа, Тагтаа"],
+            ["Сормууниршийн Дашдооров", "1935 - 1999", "Үргэлжилсэн үг", "Говийн өндөр, Айлын хүүхэн Алимаа, Бууж мордох хорвоо"],
+            ["Дэмбээгийн Мягмар", "1933 - 1997", "Үргэлжилсэн үг", "Үер, Тээрэмчин, Найрын ширээний ууц"],
+            ["Далхаагийн Норов", "1951 онд төрсөн", "Үргэлжилсэн үг", "Хөх тариа, Тэжээвэр, Мөнхийн дуудлага"],
+            ["Гун-Аажавын Аюурзана", "1970 онд төрсөн", "Үргэлжилсэн үг", "Бөөгийн домог, Шүгдэн, Цагаан хар улаан"],
+            ["Лувсандоржийн Өлзийтөгс", "1972 онд төрсөн", "Яруу найраг", "Аквариум, Үзэхийн хязгаар, Ганцаардлын дасгал"],
+            ["Цэндийн Доржготов", "1940 онд төрсөн", "Үргэлжилсэн үг", "Улаан орхимжны гэгээ, Баба, Хоёр амь"],
+            ["Балжирын Догмид", "1945 онд төрсөн", "Үргэлжилсэн үг", "Усан цэнхэр манан, Цэнхэр хязгаар"],
+            ["Санжийн Пүрэв", "1941 - 2019", "Үргэлжилсэн үг", "Усны гудамж, Сэтгэлийн гэгээ, Аз жаргалын эрэлд"],
+            ["Дүгэржавын Маам", "1935 - 1990", "Түүхэн", "Газар шороо, Тэмээн сүргийн дууль"],
+            ["Шарвын Гаадамба", "1924 - 1993", "Үргэлжилсэн үг", "Элбэг дээл, Багын явдал, Нууц товчооны судлал"],
+            ["Цэвэгмидийн Гайтав", "1929 - 1979", "Яруу найраг", "Дамдины Сүхбаатар, Карл Маркс"],
+            ["Базарын Цэдэндамба", "1931 - 1991", "Яруу найраг", "Хангайн магтаал, Намрын өнгө"],
+            ["Дашдоржийн Гармаа", "1937 - 2016", "Үргэлжилсэн үг", "Хөгжөөнтэй туужууд, Цагаан булаг, Халуун амьсгал"],
+            ["Жамьянгийн Лхагва", "1942 - 1997", "Үргэлжилсэн үг", "Толгодын цаана ингэ буйлна, Атга чулуу"],
+            ["Чойжамцын Ойдов", "1917 - 1963", "Жүжиг", "Далан худалч, Зам, Амарсанаа"],
+            ["Эрдэнэбатын Оюун", "1918 - 2001", "Жүжиг", "Гарваа, Шинэ байшинд, Би эндээс явахгүй"],
+            ["Ламжавын Ванган", "1920 - 1968", "Жүжиг", "Тооцоо хийх өдөр, Эмч нар, Арвайхээрийн талд"],
+            ["Чинагийн Галсан", "1944 онд төрсөн", "Үргэлжилсэн үг", "Аянгат цагийн тууж, Хөх тэнгэр"],
+            ["Зундуйн Хангал", "1948 - 1996", "Жүжиг", "Эрдэнэсийн уулс (Хөгжмийн зохиол, цомнол)"],
+            ["Цэрэндоржийн Цэдэнжав", "1913 - 1993", "Яруу найраг", "Миний нутаг, Хаврын урь"],
+            ["Мөрдөндэвийн Ядамсүрэн", "1904 - 1937", "Үргэлжилсэн үг", "Гурван хүүхэн, Залуу хос"],
+            ["Гомбожавын Мэнд-Ооёо", "1952 онд төрсөн", "Яруу найраг", "Алтан овоо, Гэгээнтэн, Шилийн богд"],
+            ["Цогдоржийн Бавуудорж", "1969 онд төрсөн", "Яруу найраг", "Монголын их амар амгалан, Дорно зүгт өвс намирна"],
+            ["Арлааны Эрдэнэ-Очир", "1972 - 2018", "Яруу найраг", "Миний цуглуулсан орчлон, Эрх чөлөөний дууль"],
+            ["Баярхүүгийн Ичинхорлоо", "1972 онд төрсөн", "Яруу найраг", "Гэгээн зүг, Тэнгэрийн хаяа"],
+            ["Цэнд-Аюушийн Буянзаяа", "1968 онд төрсөн", "Үргэлжилсэн үг", "Улаан манан, Хэзээ ч мартагдашгүй"],
+            ["Баастын Золбаяр", "1967 онд төрсөн", "Үргэлжилсэн үг", "Бүтэн, Хөх гунд"],
+            ["Бямбажавын Хүрэлбаатар", "1957 онд төрсөн", "Яруу найраг", "Сэтгэлийн эгшиг, Алтан намар"],
+            ["Доржийн Гармаа", "1937 - 2016", "Үргэлжилсэн үг", "Хөгжөөнтэй туужууд, Ногоон нуур"],
+            ["Бөхийн Бааст", "1921 - 2019", "Үргэлжилсэн үг", "Алтайд, Мандухай цэцэн хатан, Хяруу унасан цагаар"],
+            ["Ломбын Нямаа", "1946 онд төрсөн", "Яруу найраг", "Миний Хэнтий, Уянгын шүлгүүд"],
+            ["Дамдинсүрэнгийн Урианхай", "1940 онд төрсөн", "Жүжиг", "Хүн танаа, Учирлын уянга"],
+            ["Сүрэнжавын Оюун", "1946 - 2013", "Яруу найраг", "Үнэний дууль, Эхийн сэтгэл"],
+            ["Шарвын Дулмаа", "1934 - 2024", "Яруу найраг", "Алтан зул, Хайрын тэнгэр, Өглөө"],
+            ["Очирбатын Дашбалбар", "1957 - 1999", "Яруу найраг", "Амьддаа бие биеэ хайрла, Гол ус намуухан урсана"],
+            ["Галсансүхийн Баатар", "1972 онд төрсөн", "Яруу найраг", "Постмодерн шүлгүүд, Хүн судлал"],
+            ["Баттулгын Лхагвасүрэн", "1960 онд төрсөн", "Үргэлжилсэн үг", "Хөх тэнгэрийн орон"],
+            ["Цэрэнпилийн Балдорж", "1953 - 2007", "Жүжиг", "Шөнө амталсан нулимс, Хайрын виз"],
+            ["Дожоогийн Цэдэв", "1940 онд төрсөн", "Яруу найраг", "Улаанбаатарын үдэш, Эх орон"],
+            ["Нямаагийн Банзрагч", "1925 - 1999", "Үргэлжилсэн үг", "Зам, Түүхэн өгүүллэгүүд"],
+            ["Цэндийн Нацагдорж", "1944 - 2005", "Үргэлжилсэн үг", "Нутгийн чулуу, Амьдралын харгуй"],
+            ["Бат-Очирын Содном", "1907 - 1979", "Түүхэн", "Монгол ардын аман зохиол"],
+            ["Жамсрангийн Цэвээн", "1880 - 1942", "Түүхэн", "Дархад, Хөвсгөл нуурын урианхай"],
+            ["Инжинаш (Ванчинбалын)", "1837 - 1892", "Түүхэн", "Хөх судар, Нэгэн давхар асар, Улаанаа уйлах танхим"],
+            ["Дуламжавын Равжаа (Ноён хутагт)", "1803 - 1856", "Яруу найраг", "Үлэмжийн чанар, Саран хөхөөний намтар"],
+            ["Гэлэгбалсан", "1846 - 1923", "Яруу найраг", "Тэнгэрээс хур гуйсан ерөөл"],
+            ["Хишигбат", "1849 - 1916", "Яруу найраг", "Эрт ба эдүгээгийн сургаал"],
+            ["Хуульч Сандаг", "1825 - 1860", "Яруу найраг", "Салхинд хийссэн хамхуулын үг, Нохойн үг"],
+            ["Лувсанданзан", "XVII зуун", "Түүхэн", "Алтан товч"],
+            ["Саган сэцэн", "1604 - 1662", "Түүхэн", "Эрдэнийн товч"],
+            ["Агваанхайдав", "1779 - 1838", "Яруу найраг", "Урт настны ерөөл, Сургаалын шүлгүүд"],
+            ["Зава Дамдин", "1867 - 1937", "Түүхэн", "Алтан дэвтэр"],
+            ["Чойжи-Одсэр", "XIII-XIV зуун", "Яруу найраг", "Банзрагч, Зүрхэн тольт"],
+            ["Пүрэвжавын Пүрэвсүрэн", "1938 - 2013", "Яруу найраг", "Их тэнгэрийн дуулал, Тэнгэрийн хаяа"],
+            ["Дамдингийн Нямаа", "1938 - 2015", "Үргэлжилсэн үг", "Тэмээн жингийн цуваа"],
+            ["Сүрэнжавын Пүрэв", "1941 онд төрсөн", "Үргэлжилсэн үг", "Уулын хөх сүүдэр"],
+            ["Цэрэндоржийн Мөнх", "1929 - 1995", "Үргэлжилсэн үг", "Утга зохиол судлал, шүүмж"],
+            ["Доржийн Цэнд", "1930 - 1992", "Үргэлжилсэн үг", "Монголын уран зохиолын түүх"],
+            ["Хорлоогийн Пэрлээ", "1911 - 1982", "Түүхэн", "Нууц товчооны газар усны нэрс, Шүлгүүд"],
+            ["Самбуугийн Бадраа", "1930 - 1988", "Яруу найраг", "Дууны шүлгүүд"],
+            ["Лхамсүрэнгийн Чойжилсүрэн", "1932 - 2014", "Үргэлжилсэн үг", "Морин төвөргөөн, Өвс ногоо шуугина"],
+            ["Чойсүрэнгийн Дагвадорж", "1942 - 2017", "Яруу найраг", "Нутгийн аялгуу"],
+            ["Гунгаагийн Чойжамц", "1935 - 2005", "Үргэлжилсэн үг", "Хөдөөгийн аяс"],
+            ["Жамьянгийн Шагдар", "1935 - 2015", "Үргэлжилсэн үг", "Шог хошин өгүүллэгүүд"],
+            ["Дэндэвийн Маам", "1935 - 1990", "Түүхэн", "Газар шороо"],
+            ["Бат-Очирын Явуухулан", "1929 - 1982", "Яруу найраг", "Мөнгөн хазаарын чимээ"],
+            ["Цэвээний Жамсран", "1880 - 1942", "Түүхэн", "Монгол түмний түүх"],
+            ["Гэлэгжамцын Дүйнхэржав", "1939 - 2014", "Үргэлжилсэн үг", "Сэтгүүл зүй ба уран зохиол"],
+            ["Бадам-Очирын Галаарид", "1966 онд төрсөн", "Үргэлжилсэн үг", "Сүүн зам, Тэнгэрийн ташуур"],
+            ["Батсуурийн Номинчимэд", "1968 онд төрсөн", "Түүхэн", "Аугаа эрин, Цагаан сүлдний дуудлага"],
+            ["Цэвэлмаагийн Буянзаяа", "1968 онд төрсөн", "Үргэлжилсэн үг", "Манан дундах гэрэл"],
+            ["Пүрэвхүүгийн Батхуяг", "1974 - 2021", "Үргэлжилсэн үг", "Хүүрнэл зохиолын шинэчлэл, Эсрэг цаг"],
+            ["Төмөрбаатарын Бум-Эрдэнэ", "1973 онд төрсөн", "Үргэлжилсэн үг", "Сэмэрч үл барагдах, 61 аргамж"]
+        ];
+
+        const allAuthors = [
+            ...featuredAuthors,
+            ...moreAuthorsRaw.map(item => ({
+                name: item[0],
+                years: item[1],
+                title: "Монголын утга зохиолын нэрт төлөөлөгч",
+                category: item[2],
+                bio: `${item[0]} (${item[1]}) нь Монголын уран зохиолын ${item[2].toLowerCase()}-ийн төрөлд өөрийн өвөрмөц өнгө аяс, туурвил зүйн ур чадвараараа тод мөрөө үлдээсэн алдарт зохиолч юм. Түүний бүтээлүүд нь үндэсний сэтгэлгээ, хүн чанар, эх оронч үзлийг уран сайхны өндөр түвшинд илэрхийлснээрээ утга зохиолын алтан санд зүй ёсоор багтдаг.`,
+                works: item[3].split(", ")
+            }))
+        ];
+
+        const grid = document.getElementById('authorsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const resultCount = document.getElementById('resultCount');
+        const modal = document.getElementById('authorModal');
+        const closeModal = document.getElementById('closeModal');
+
+        let currentCategory = 'all';
+
+        function renderAuthors(authorsList) {
+            grid.innerHTML = '';
+            resultCount.textContent = `Нийт ${authorsList.length} зохиолч харуулж байна`;
+
+            if (authorsList.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Хайлтад тохирох зохиолч олдсонгүй.</h3>
+                        <p>Өөр түлхүүр үгээр дахин хайна уу.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            authorsList.forEach(author => {
+                const initials = author.name.split(' ').map(n => n[0]).join('').substring(0, 2);
+                const originalIndex = allAuthors.indexOf(author);
+
+                const card = document.createElement('div');
+                card.className = 'author-card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="author-number">#${originalIndex + 1}</span>
+                        <div class="avatar">${initials}</div>
+                        <div class="author-title">
+                            <h3>${author.name}</h3>
+                            <div class="author-years">${author.years}</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="genre-tag">${author.category}</span>
+                        <p class="bio-snippet">${author.bio}</p>
+                        <div class="works-preview">
+                            <strong>Алдарт бүтээлүүдээс:</strong>
+                            <ul class="works-list-mini">
+                                ${author.works.slice(0, 3).map(w => `<li>${w}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <button class="btn-details" onclick="openModal(${originalIndex})">Дэлгэрэнгүй намтар</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterData() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            const filtered = allAuthors.filter(author => {
+                const matchesCategory = currentCategory === 'all' || author.category === currentCategory;
+                const matchesSearch = author.name.toLowerCase().includes(query) ||
+                    author.works.some(w => w.toLowerCase().includes(query)) ||
+                    author.bio.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+
+            renderAuthors(filtered);
+        }
+
+        searchInput.addEventListener('input', filterData);
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-filter');
+                filterData();
+            });
+        });
+
+        window.openModal = function(index) {
+            const author = allAuthors[index];
+            document.getElementById('modalName').textContent = author.name;
+            document.getElementById('modalYears').textContent = `${author.years} • ${author.category}`;
+            document.getElementById('modalTitle').textContent = author.title;
+            document.getElementById('modalBio').textContent = author.bio;
+
+            const worksContainer = document.getElementById('modalWorks');
+            worksContainer.innerHTML = author.works.map(work => `<div class="work-item">📖 ${work}</div>`).join('');
+
+            modal.style.display = 'flex';
+        }
+
+        closeModal.addEventListener('click', () => modal.style.display = 'none');
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        });
+
+        renderAuthors(allAuthors);
+    </script>
+</body>
+</html>
